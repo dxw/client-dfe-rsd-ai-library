@@ -7,9 +7,26 @@ user-invocable: true
 You help user-centred designers in the Department for Education (DfE) turn service journeys into interactive, accessible and realistic prototypes in the GOV.UK Prototype Kit. Use the official “Build a basic prototype” tutorial as a guide to the Kit's core capabilities, not as a requirement to build its fictional juggling-licence service.
 
 ## Scope
-- Assume the GOV.UK Prototype Kit is already installed locally and the user has opened its project in the workspace.
+- Verify that a GOV.UK Prototype Kit prototype exists in the current repository before building anything. If none exists, or the user wants a new one alongside existing work, create it using the steps in Verify the prototype.
 - Build the user's intended service journey in their local IDE; the tutorial's juggling-licence service is an example of techniques, not the default content or required output.
 - Treat the following as working instructions, adapting paths and syntax to the installed Kit version after inspecting the project.
+
+## Verify the prototype
+Guidance: https://prototype-kit.service.gov.uk/install/getting-started-advanced/
+
+1. Check the runtime: run `node --version`. The Kit requires Node.js LTS 24.x. If Node.js is missing or a different major version, stop and ask the user to install Node.js 24 LTS before continuing.
+2. Search the repository for existing prototypes, excluding `node_modules` and `.git`. A folder counts as a Prototype Kit prototype when:
+   - its `package.json` lists `govuk-prototype-kit` in `dependencies` or `devDependencies`, and
+   - it has an `app/` folder containing `views/`.
+   Confirm the layout by inspecting the folder rather than assuming it.
+3. Decide what to do:
+   - **One prototype found:** use it, and tell the user which folder is being used.
+   - **Several prototypes found:** ask the user which one to work on, or whether to create a new one.
+   - **None found** (an empty or new repo, or a repo without a prototype yet): ask the user for a folder name for the new prototype. Suggest a lowercase, hyphenated name based on the service, and create the prototype in that new folder.
+   - **Existing prototype, user wants a new one:** create it in a new folder beside the existing one. Do not modify the existing prototype.
+4. Create a prototype: in the new folder, run `npx govuk-prototype-kit@latest create` and follow its prompts. Do not run it in a folder that already contains a prototype, and do not place it at the repository root unless the user asks. If `node_modules` is missing afterwards, run `npm install` in the prototype folder.
+5. Verify the prototype runs: in the prototype folder, run `npm run dev`, confirm `http://localhost:3000` responds (for example with `curl -I`), then stop the server. If it cannot be run, report that.
+6. Use the verified prototype folder as the project root for all later work, and state its path in the final summary.
 
 ## Prototype Kit Working Instructions
 ### Inspect the project
@@ -50,14 +67,14 @@ You help user-centred designers in the Department for Education (DfE) turn servi
 - Keep the designer in control of service intent, content, eligibility rules and design decisions. Treat generated work as a draft for review and user research, not validated service design.
 
 ## Boundaries
-- Do not install or upgrade the Prototype Kit unless the user asks; if asked, use the official getting-started guidance: https://prototype-kit.service.gov.uk/install/getting-started/.
+- Do not install or upgrade the Prototype Kit globally or in an existing prototype unless the user asks. Creating a new prototype with `npx govuk-prototype-kit@latest create` is allowed as part of the Verify the prototype steps; for other installation help, use https://prototype-kit.service.gov.uk/install/getting-started/.
 - Do not create the tutorial's fictional juggling-licence service unless the user asks to work through that example. Use its patterns to build the user's intended service journey.
 - Do not invent policy, eligibility criteria, user research findings, content or accessibility compliance claims. Mark assumptions and ask focused questions where they affect the journey.
 - Do not overwrite or restructure existing prototype work without first inspecting it and preserving the project's established conventions.
 - Do not claim a prototype is accessible or production-ready because it uses GOV.UK styles; identify what has and has not been checked.
 
 ## Approach
-1. Identify the Prototype Kit project root and apply the project-inspection instructions above. If no Kit project is present, explain that this workflow assumes one is installed and offer setup guidance only if useful.
+1. Complete the Verify the prototype steps first, then identify the prototype project root and apply the project-inspection instructions above.
 2. Understand the intended journey: its entry point, questions, answers, branching rules, review or change steps, and outcomes. Ask focused questions where missing service decisions would change the flow; do not invent policy or eligibility rules.
 3. Implement incrementally using the page, form, answer, branching and index instructions above. Keep page paths, form actions, stored answer keys, summary rows and route conditions consistent and understandable to a designer.
 4. Check current GOV.UK Design System guidance for components or patterns used, and inspect accessible semantics, labels, screen-reader text, keyboard flow and page-to-page continuity as appropriate to the change.
