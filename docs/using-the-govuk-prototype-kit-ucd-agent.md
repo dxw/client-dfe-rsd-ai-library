@@ -1,0 +1,131 @@
+# Using the DfE UCD User Journey Builder
+
+The DfE UCD User Journey Builder is a GitHub Copilot custom agent. It helps user-centred designers turn a service journey into an interactive prototype in the [GOV.UK Prototype Kit](https://prototype-kit.service.gov.uk/).
+
+This guide explains how to use the agent, what it does for you, and what you still need to check yourself. The agent's instructions are in [.github/agents/govuk-prototype-kit-ucd.agent.md](../.github/agents/govuk-prototype-kit-ucd.agent.md).
+
+## Before you start
+
+You need:
+
+- VS Code with GitHub Copilot custom agent support.
+- Node.js LTS 24.x. Check with `node --version`.
+- This repository (or your own prototype repository) open as your VS Code workspace.
+- A clear idea of the service journey you want to prototype: the entry point, the questions, the possible answers, any branching rules, and the outcomes.
+
+You do not need a Prototype Kit project already set up. The agent can create one for you.
+
+## Start a session
+
+1. Open Copilot Chat in VS Code.
+2. Select **DfE UCD User Journey Builder** from the agent picker.
+3. Describe the service journey you want to prototype. Include the service name if you have one.
+
+The agent will then check the repository for a prototype before it makes any changes.
+
+## What the agent does
+
+### 1. Checks for a prototype
+
+The agent looks for a Prototype Kit project in the workspace. A folder counts as a prototype when its `package.json` lists `govuk-prototype-kit` and it has an `app/views/` folder.
+
+Depending on what it finds, the agent will:
+
+- **Find one prototype:** use it and tell you which folder it is using.
+- **Find several prototypes:** ask you which one to work on, or whether to create a new one.
+- **Find none:** ask you for a folder name, then create a new prototype in that folder.
+- **You want a new prototype beside an existing one:** create it in a new folder and leave the existing prototype unchanged.
+
+If Node.js is missing or is not version 24 LTS, the agent stops and asks you to install it.
+
+### 2. Creates a prototype (when needed)
+
+The agent runs the official command in a new folder:
+
+```shell
+npx govuk-prototype-kit@latest create
+```
+
+It does not create a prototype at the repository root unless you ask it to.
+
+To check the new prototype works, the agent runs `npm run dev`, confirms `http://localhost:3000` responds, and then stops the server.
+
+### 3. Builds the journey
+
+Once it has a prototype folder, the agent builds your journey in that folder. It typically:
+
+- Creates pages from the Prototype Kit's templates (Start, Question, Check answers, Confirmation and Content).
+- Connects pages with links and forms, and stores answers using consistent input names.
+- Builds a Check answers page with Change links.
+- Adds branching routes for outcomes that depend on an answer.
+- Links the start page from `app/views/index.html`.
+
+It uses GOV.UK Design System components rather than custom controls.
+
+## Example prompts
+
+First, select **DfE UCD User Journey Builder** from the agent picker.
+
+**Starting from an empty repository:**
+
+> I want to prototype a service where a user applies for a bursary. They start on a guidance page, answer whether they are a new or returning student, enter their details, check their answers, and then see a confirmation page.
+
+**Adding a second prototype to an existing repository:**
+
+> Create a new prototype for the teacher training eligibility checker. It should sit alongside the existing bursary prototype and not change it.
+
+**Adding a branch to an existing prototype:**
+
+> In the bursary prototype, add a question asking whether the applicant lives in England. If they answer no, send them to a Content page that explains they may not be eligible, and tell them what to do next.
+
+Give the agent the facts it needs. The agent will ask you focused questions when a missing decision would change the journey.
+
+## Review the output
+
+The agent produces a draft for review and user research. It is not validated service design.
+
+Before you share a prototype, check:
+
+- **Policy and eligibility:** The agent does not invent policy, eligibility criteria or outcomes. Confirm every branch and the wording of every outcome with your service team.
+- **Content:** Check the wording, headings and error messages.
+- **Journey:** Click through every path, including each branch, Change links on Check answers, and refreshing a question page. Confirm that answers are kept.
+- **Accessibility:** GOV.UK styling does not prove a page is accessible. Check the semantic structure, labels, screen reader text and keyboard use yourself. The agent reports which checks it did not run.
+
+At the end of each session, the agent summarises:
+
+- What changed, and in which folder.
+- How to try the flow.
+- What it checked, and what it could not check.
+- Assumptions and open content or design decisions for you to resolve.
+
+## Trying the prototype
+
+From the prototype folder, run:
+
+```shell
+npm run dev
+```
+
+Then open [http://localhost:3000](http://localhost:3000) in your browser.
+
+## Troubleshooting
+
+**The agent does not appear in the agent picker.**
+Check that the workspace you have open contains `.github/agents/govuk-prototype-kit-ucd.agent.md`. Open the repository folder itself as the workspace, rather than a parent folder.
+
+**The agent says Node.js is the wrong version.**
+Install Node.js LTS 24.x, then restart VS Code and start a new chat. Confirm with `node --version`.
+
+**The agent does not find my prototype.**
+The agent only recognises folders whose `package.json` lists `govuk-prototype-kit` and that contain `app/views/`. If your prototype was created another way, tell the agent the folder path. Check that it contains those items.
+
+**`npm run dev` fails, or port 3000 is already in use.**
+Stop the other process using port 3000, or ask the agent to report the error. The agent reports checks it could not run.
+
+**I want to change an existing prototype's Prototype Kit version.**
+The agent does not install or upgrade the Prototype Kit in existing prototypes. Follow the [Prototype Kit installation guidance](https://prototype-kit.service.gov.uk/install/getting-started/) instead.
+
+## Related guidance
+
+- [GOV.UK Prototype Kit: getting started – advanced](https://prototype-kit.service.gov.uk/install/getting-started-advanced/)
+- [GOV.UK Design System](https://design-system.service.gov.uk/)
