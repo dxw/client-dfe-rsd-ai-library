@@ -60,7 +60,7 @@ Once it has a prototype folder, the agent builds your journey in that folder. It
 - Adds branching routes for outcomes that depend on an answer.
 - Links the start page from `app/views/index.html`.
 
-It uses GOV.UK Design System components rather than custom controls.
+It uses GOV.UK Design System components rather than custom controls. Before implementing or changing a component or pattern, it consults the official guidance and checks compatibility with the project's installed GOV.UK Frontend and Prototype Kit versions. It then renders affected pages and checks the components in the journey, reporting any unavailable guidance, unresolved compatibility issues or checks it could not perform. It does not silently upgrade dependencies to match online examples.
 
 ## Example prompts
 

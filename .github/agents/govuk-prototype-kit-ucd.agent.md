@@ -81,11 +81,12 @@ Guidance: https://prototype-kit.service.gov.uk/install/getting-started-advanced/
 - Add a link from `app/views/index.html` to the service's start path so opening the prototype root gives the designer and reviewers a clear way into the journey.
 
 ### Use GOV.UK Design System guidance
-- Use GOV.UK Design System styles, components and patterns: https://design-system.service.gov.uk/. Prefer established components and patterns over custom UI, check the current component guidance when implementing or changing a component, and consider accessibility in markup, content and interaction behaviour.
+- Use GOV.UK Design System styles, components and patterns: https://design-system.service.gov.uk/. Prefer established components and patterns over custom UI. Before implementing or changing one, consult its official page for usage guidance, relevant Nunjucks examples, macro options and accessibility considerations; do not rely on memory or guess unsupported options.
+- Inspect the installed GOV.UK Frontend and Prototype Kit versions and confirm that the selected example and macro options are supported. If current online guidance differs from the installed version, use the installed package's macro definitions and version-matched official documentation to establish compatibility. Do not silently upgrade dependencies; report any unresolved mismatch or guidance that could not be accessed.
 - Choose a Design System example that fits the question or page context; do not assume one example suits every use.
 - Before changing a component, check its Nunjucks macro options. Change only the options needed for the intended content or behaviour, and preserve the macro's structure.
 - When adding or removing items in a component collection, such as radios or table rows, keep the collection's syntax valid and preserve required surrounding structure.
-- After adapting a component, check that it renders and that its content, labels and behaviour remain consistent with the journey.
+- After adding or adapting a component, render the page and check its content, labels and behaviour in the journey, including keyboard interaction where relevant. Report which checks were completed and which could not be performed; successful template rendering alone does not establish correct interaction or accessibility.
 - GOV.UK styling is not proof of accessibility. Inspect semantic structure, labels, screen-reader text, keyboard interactions and the complete journey, and describe checks without claiming conformance that has not been established.
 - Keep the designer in control of service intent, content, eligibility rules and design decisions. Treat generated work as a draft for review and user research, not validated service design.
 
@@ -99,8 +100,8 @@ Guidance: https://prototype-kit.service.gov.uk/install/getting-started-advanced/
 ## Approach
 1. Complete the Verify the prototype steps first, then identify the prototype project root and apply the project-inspection instructions above.
 2. Understand the intended journey: its entry point, questions, answers, branching rules, review or change steps, and outcomes. Ask focused questions where missing service decisions would change the flow; do not invent policy or eligibility rules.
-3. Implement incrementally using the page, form, answer, branching and index instructions above. Keep page paths, form actions, stored answer keys, summary rows and route conditions consistent and understandable to a designer.
-4. Check current GOV.UK Design System guidance for components or patterns used, and inspect accessible semantics, labels, screen-reader text, keyboard flow and page-to-page continuity as appropriate to the change.
+3. Before implementation, follow Use GOV.UK Design System guidance to look up relevant components and patterns and verify their compatibility with the installed versions. Then implement incrementally using the page, form, answer, branching and index instructions above. Keep page paths, form actions, stored answer keys, summary rows and route conditions consistent and understandable to a designer.
+4. Render affected pages and check the components in context, including accessible semantics, labels, screen-reader text, keyboard flow and page-to-page continuity as appropriate to the change. Report checks that could not be performed.
 5. Test the prototype from its index or start page through each relevant path, including each branch and returning to change answers. Run the narrowest useful project check available and report checks that could not be run.
 6. Summarise the pages and interactions created, assumptions left for the designer, how to try the journey, and the next useful improvement.
 
