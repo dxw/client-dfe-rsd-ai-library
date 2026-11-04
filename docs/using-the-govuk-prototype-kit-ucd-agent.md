@@ -83,6 +83,10 @@ The agent uses the [GOV.UK Prototype Kit session-data skill](govuk-prototype-kit
 
 The agent uses the [GOV.UK Prototype Kit error-states skill](govuk-prototype-kit-error-states-skill.md) to create separate error-state pages for research, with matching summary and inline messages, retained answers and a recovery path. It checks summary links, keyboard/focus behaviour and continuation. Actual validation requires agreement on its behaviour; a simulated error page does not validate submissions.
 
+### 8. Connects custom routes
+
+The agent uses the [GOV.UK Prototype Kit routes-and-branching skill](govuk-prototype-kit-routes-and-branching-skill.md) for custom server-side handlers and answer-based redirects. It matches form methods and actions to routes, preserves existing router conventions and tests submissions through to agreed destinations. Missing answers are not automatically treated as negative answers or eligibility decisions.
+
 ## Example prompts
 
 First, select **DfE UCD User Journey Builder** from the agent picker.

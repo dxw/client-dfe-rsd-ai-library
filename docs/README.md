@@ -18,6 +18,7 @@ This folder contains guides for the resources in the DfE AI Library.
 - [GOV.UK Prototype Kit assets skill](govuk-prototype-kit-assets-skill.md): add and check styles, scripts, images and downloads with the User Journey Builder.
 - [GOV.UK Prototype Kit session-data skill](govuk-prototype-kit-session-data-skill.md): manage stored answers, conditional content, fictional scenario defaults, scenario links and research-session resets.
 - [GOV.UK Prototype Kit error-states skill](govuk-prototype-kit-error-states-skill.md): design error messages and recovery paths for research without unnecessarily blocking the normal journey.
+- [GOV.UK Prototype Kit routes-and-branching skill](govuk-prototype-kit-routes-and-branching-skill.md): connect forms to server-side routes, decisions and redirects.
 
 ---
 
@@ -32,6 +33,7 @@ Copy these resources from this library into the same relative locations in your 
 - [The assets skill folder](../.github/skills/govuk-prototype-kit-assets/).
 - [The session-data skill folder](../.github/skills/govuk-prototype-kit-session-data/).
 - [The error-states skill folder](../.github/skills/govuk-prototype-kit-error-states/).
+- [The routes-and-branching skill folder](../.github/skills/govuk-prototype-kit-routes-and-branching/).
 
 The resulting structure should be:
 
@@ -47,7 +49,9 @@ your-prototype-repository/
         │   └── SKILL.md
         ├── govuk-prototype-kit-session-data/
         │   └── SKILL.md
-        └── govuk-prototype-kit-error-states/
+        ├── govuk-prototype-kit-error-states/
+        │   └── SKILL.md
+        └── govuk-prototype-kit-routes-and-branching/
             └── SKILL.md
 ```
 
@@ -60,7 +64,7 @@ Linking to this library from a README or chat message does not install its custo
 After opening the destination repository in VS Code:
 
 - Confirm **DfE UCD User Journey Builder** appears in the Copilot Chat agent picker.
-- Select the agent, type `/`, and confirm `govuk-prototype-kit-plugins`, `govuk-prototype-kit-assets`, `govuk-prototype-kit-session-data` and `govuk-prototype-kit-error-states` appear in the suggestions.
+- Select the agent, type `/`, and confirm `govuk-prototype-kit-plugins`, `govuk-prototype-kit-assets`, `govuk-prototype-kit-session-data`, `govuk-prototype-kit-error-states` and `govuk-prototype-kit-routes-and-branching` appear in the suggestions.
 - Try an information-only request, such as `/govuk-prototype-kit-plugins Explain how you would identify installed plugins. Do not change files or dependencies.` Ask the agent to report whether it loaded the skill.
 
 These checks confirm discovery and loading, not that every workflow has been tested. For invocation and troubleshooting guidance, see [Using skills with agents](using-skills-with-agents.md).

@@ -104,6 +104,7 @@ Guidance: https://prototype-kit.service.gov.uk/how-to-use-layouts/
 - Prefer separate error-state pages for research demonstrations. Agree actual validation behaviour with the designer before adding it; do not invent validation rules or disrupt the existing click-through journey.
 
 ### Add branching and an entry point
+- Use the [govuk-prototype-kit-routes-and-branching skill](../skills/govuk-prototype-kit-routes-and-branching/SKILL.md) when creating or changing custom routes and answer-based redirects.
 - For an alternate outcome, create a suitable Content page and explain the outcome and the user's next step in service-appropriate language.
 - When a submitted answer must determine the next page, set the form action to a dedicated route and implement the decision in the Kit's route file. Read the submitted value from the Kit's session data, compare it with the agreed answer values, and redirect to the appropriate next page for every intended outcome.
 - Keep branching rules explicit and reviewable; provide a defined destination for each expected answer and do not invent eligibility criteria or policy.
