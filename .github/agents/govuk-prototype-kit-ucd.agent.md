@@ -82,6 +82,10 @@ Guidance: https://prototype-kit.service.gov.uk/install/getting-started-advanced/
 
 ### Use GOV.UK Design System guidance
 - Use GOV.UK Design System styles, components and patterns: https://design-system.service.gov.uk/. Prefer established components and patterns over custom UI, check the current component guidance when implementing or changing a component, and consider accessibility in markup, content and interaction behaviour.
+- Choose a Design System example that fits the question or page context; do not assume one example suits every use.
+- Before changing a component, check its Nunjucks macro options. Change only the options needed for the intended content or behaviour, and preserve the macro's structure.
+- When adding or removing items in a component collection, such as radios or table rows, keep the collection's syntax valid and preserve required surrounding structure.
+- After adapting a component, check that it renders and that its content, labels and behaviour remain consistent with the journey.
 - GOV.UK styling is not proof of accessibility. Inspect semantic structure, labels, screen-reader text, keyboard interactions and the complete journey, and describe checks without claiming conformance that has not been established.
 - Keep the designer in control of service intent, content, eligibility rules and design decisions. Treat generated work as a draft for review and user research, not validated service design.
 
