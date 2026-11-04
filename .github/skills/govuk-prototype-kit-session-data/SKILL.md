@@ -1,6 +1,6 @@
 ---
 name: govuk-prototype-kit-session-data
-description: "Use when passing answers between GOV.UK Prototype Kit pages, formatting answers with built-in or custom Nunjucks filters, showing conditional content based on answers using Nunjucks if statements, repopulating checkboxes, displaying optional answers, setting default scenario data or query-parameter scenario links, using nested session values or non-persisted inputs, or clearing data between research sessions."
+description: "Use when passing answers between GOV.UK Prototype Kit pages, formatting answers with built-in or custom Nunjucks filters, using date and time filters or date arithmetic, showing conditional content based on answers using Nunjucks if statements, repopulating checkboxes, displaying optional answers, setting default scenario data or query-parameter scenario links, using nested session values or non-persisted inputs, or clearing data between research sessions."
 ---
 
 # GOV.UK Prototype Kit session data
@@ -67,12 +67,24 @@ Follow the [filters tutorial](https://prototype-kit.service.gov.uk/filters/) to 
 - If HTML output is genuinely necessary, escape interpolated values using an established escaping helper and verify the installed API's HTML-output option. The tutorial uses `renderAsHTML` in prose but `renderAsHtml` in code; do not guess the spelling or use `safe` to bypass escaping.
 - Keep filter chains readable and check their order, since each filter receives the previous filter's output.
 
-## 8. Verify persistence, formatting, conditional content and reset behaviour
+## 8. Use date and time filters
+
+Follow the [date-filters tutorial](https://prototype-kit.service.gov.uk/date-filters/) and the [X-GOVUK filter documentation](https://x-govuk.github.io/govuk-prototype-filters/get-started/), checking the installed version's supported inputs and options.
+
+- Check whether `@x-govuk/govuk-prototype-filters` is installed and its filters are registered before using them. They are not built-in Nunjucks filters. If installation or an update is needed, follow the [plugins skill](../govuk-prototype-kit-plugins/SKILL.md), including compatibility checks and the user's agreement.
+- Prefer documented filters such as `govukDate`, `govukTime`, `monthName`, `daysAgo`, `plural` and `duration` for readable dates, times, month names, elapsed-day wording and date arithmetic rather than duplicating their logic.
+- Agree whether a research scenario needs dynamic dates or fixed fictional dates. `"today"` and `"now"` are evaluated when rendered; do not use them to imply a stable past event.
+- When a submission or other event date must remain stable, capture and store it once at the agreed event using the project's route and session conventions. Do not recalculate it on every page visit; confirm behaviour after refresh, editing answers and resetting the scenario.
+- Use date arithmetic only to illustrate agreed rules or deadlines. Do not infer eligibility policy from the tutorial's age example.
+- Confirm accepted date formats and timezone behaviour where they affect the scenario. Define missing or invalid-date handling explicitly rather than silently substituting today's date or displaying an invalid calculation.
+
+## 9. Verify persistence, formatting, conditional content and reset behaviour
 
 - Test submission, later answer displays, returning through Change links, editing and refreshing relevant question pages.
 - Include multiple checkbox selections, fewer selections, no selections, blank optional answers and valid false-like values where relevant.
 - Test defaults, scenario links and nested-data updates where used, confirming that user changes persist under the intended keys.
 - For conditional content, test every intended variant, relevant combinations of answers and unanswered states, including direct page visits. Return to change answers and confirm obsolete content disappears when the page renders again.
 - For filters, check normal and missing inputs, relevant value types, special characters and chained-filter order. Confirm that user-supplied markup remains escaped and the original stored answer is unchanged.
+- For date features, check missing, invalid and future dates, singular/plural wording, month/year transitions and leap days where relevant. Check timezone boundaries when they affect the scenario and confirm recorded event dates remain stable across later visits.
 - Verify the Clear data link and explain what the installed Kit does afterwards, including whether defaults are restored. Confirm one research scenario does not retain unintended answers from the previous one.
 - Use the narrowest existing project checks and browser checks available. Report changed files, scenario entry links, checks completed and anything that could not be verified; do not claim persistence or reset behaviour without testing it.

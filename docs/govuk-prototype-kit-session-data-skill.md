@@ -6,6 +6,7 @@ The `govuk-prototype-kit-session-data` skill helps agents manage answers and rep
 
 - Displays and repopulates checkbox selections and provides agreed fallback text for unanswered optional questions.
 - Formats answers using existing or custom Nunjucks filters without changing stored values, preserving escaping and checking missing inputs and filter chains.
+- Uses supported X-GOVUK date and time filters, distinguishing dynamic dates from stored event dates and checking scenario timing and date boundaries. Dependency changes follow the [plugins workflow](govuk-prototype-kit-plugins-skill.md).
 - Shows conditional content using stored answers and Nunjucks conditions, distinguishing small content variations from journeys that need separate pages.
 - Sets fictional default data for returning-user scenarios without overwriting subsequent answers.
 - Creates scenario links that set or clear specific answers, without exposing sensitive data in URLs.
@@ -29,6 +30,8 @@ For example:
 > Show the agreed returning-applicant guidance only when the stored answer is "returning". Define what happens when the question is unanswered and check the content after changing the answer.
 
 > Display the application reference in uppercase on Check answers without changing its stored value. Reuse an existing filter where possible and check missing values and special characters.
+
+> Display the date the application was submitted using a supported date filter. Keep it unchanged on later visits, agree how it resets for research, and check filter availability before proposing any dependency change.
 
 Conditional template content is selected when a page renders; it does not change immediately within an already loaded page. Live interactions and Design System conditional reveals are different mechanisms.
 
