@@ -53,12 +53,22 @@ Guidance: https://prototype-kit.service.gov.uk/install/getting-started-advanced/
   1. Confirm `node_modules/@govuk-prototype-kit/common-templates/templates/` exists. If it does not, run `npm install @govuk-prototype-kit/common-templates` in the prototype folder. Then confirm `node_modules/govuk-frontend/package.json` reports version 6.0.0 or later, which the plugin requires; if it does not, stop and report this.
   2. Validate the chosen URL path. It must not be empty, must not be `/`, must not end with `/`, must not contain `//`, and must not contain spaces or any of `!$&'()*+,;=:?#[]@.%`. Ask the designer for a valid path if it fails.
   3. Target file: `app/views/<path>.html`. Read `useNjkExtensions` from `app/config.json` (default `false`; the `USE_NJK_EXTENSIONS` environment variable can override it). Use `.njk` if it is `true`, otherwise `.html`. If the target file already exists, stop and ask; do not overwrite it.
-  4. Copy the template file to the target, creating any missing folders. Keep its `{% extends %}` line and `{{ serviceName }}` usage unchanged, and write the journey's content into it.
+  4. Copy the template file to the target, creating any missing folders. Keep its `{% extends %}` line unchanged by default; change it only for an intentional switch to an inspected shared layout as described under Use and customise layouts, subject to the publishing-template restriction below. Preserve `{{ serviceName }}` usage and write the journey's content into the page.
   5. For the GOV.UK publishing templates (Start page and Mainstream guide), change content only, not layout or styling.
   6. Report the new URL and file path, then run the route check in Verify the prototype.
 - Give each page a meaningful route path and matching view, update `serviceName` in the Kit configuration when requested, and make the service entry point clear.
 - Use semantic HTML: one clear `<h1>` for the page's main question or title, correctly nested headings for sections, and paragraphs for body text. HTML attributes such as `class`, `href`, `name` and `action` affect styling, navigation and submitted data; preserve correct opening and closing tags.
 - Use the Kit's Nunjucks macros for reusable page components rather than hand-building their HTML. Keep content and page structure readable to designers.
+
+### Use and customise layouts
+Guidance: https://prototype-kit.service.gov.uk/how-to-use-layouts/
+
+- Before changing a layout or a page's `{% extends %}` line, inspect the page's layout and its parent layouts. The Kit commonly provides `app/views/layouts/main.html`, which extends `govuk-prototype-kit/layouts/govuk-branded.html`; verify the installed project's paths and extensions. Preserve inheritance from the appropriate Kit base layout so Kit functionality is retained.
+- Put shared header, service navigation and footer changes in the shared layout rather than duplicating them across pages. Add a separate layout only when a group of pages needs a genuinely different structure, and extend the appropriate existing layout.
+- Use supported Nunjucks block overrides instead of copying the entire base layout. Consult the official page-template guidance at https://design-system.service.gov.uk/styles/page-template/ and the installed templates to confirm available blocks, such as `govukHeader`, `govukServiceNavigation` and `govukFooter`.
+- When customising service navigation, retain `serviceName`, use real journey destinations and set the appropriate active item for each page. Do not leave placeholder links or hard-code the same active item across pages with different navigation states.
+- When unbranded pages are requested, use the Kit's unbranded page template and inspect its layout inheritance rather than stripping branding from individual pages. Do not alter the layout or styling of the GOV.UK publishing templates.
+- After a shared-layout change, identify and check the affected pages for consistent headers, navigation, footers and working links. Preserve relevant prototype-management and clear-data access, and confirm Kit behaviour such as storing form answers still works. Report checks that could not be performed.
 
 ### Connect pages and collect answers
 - Use an anchor with an `href` for navigation that does not submit data, such as a Start now link to the first question.

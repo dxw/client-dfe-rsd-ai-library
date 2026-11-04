@@ -55,6 +55,7 @@ To check the new prototype works, the agent runs `npm run dev`, confirms `http:/
 Once it has a prototype folder, the agent builds your journey in that folder. It typically:
 
 - Creates pages from the Prototype Kit's templates (Start, Question, Check answers, Confirmation and Content).
+- Uses shared layouts for common headers, navigation and footers, checking affected pages when a layout changes. It preserves Kit base-layout functionality and uses the unbranded template when requested.
 - Connects pages with links and forms, and stores answers using consistent input names.
 - Builds a Check answers page with Change links.
 - Adds branching routes for outcomes that depend on an answer.
