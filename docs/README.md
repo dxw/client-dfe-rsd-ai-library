@@ -18,7 +18,45 @@ This folder contains guides for the resources in the DfE AI Library.
 - [GOV.UK Prototype Kit assets skill](govuk-prototype-kit-assets-skill.md): add and check styles, scripts, images and downloads with the User Journey Builder.
 - [GOV.UK Prototype Kit session-data skill](govuk-prototype-kit-session-data-skill.md): manage stored answers, fictional scenario defaults, scenario links and research-session resets.
 
-## Related files
+---
 
-- [Agent instructions](../.github/agents/govuk-prototype-kit-ucd.agent.md): the instructions the DfE UCD User Journey Builder agent follows.
-- [Repository README](../README.md): an overview of the library and how to get started.
+## Use this library in your project
+
+### Copy the User Journey Builder and its skills
+
+Copy these resources from this library into the same relative locations in your prototype repository:
+
+- [The User Journey Builder agent](../.github/agents/govuk-prototype-kit-ucd.agent.md).
+- [The plugins skill folder](../.github/skills/govuk-prototype-kit-plugins/).
+- [The assets skill folder](../.github/skills/govuk-prototype-kit-assets/).
+- [The session-data skill folder](../.github/skills/govuk-prototype-kit-session-data/).
+
+The resulting structure should be:
+
+```text
+your-prototype-repository/
+└── .github/
+    ├── agents/
+    │   └── govuk-prototype-kit-ucd.agent.md
+    └── skills/
+        ├── govuk-prototype-kit-plugins/
+        │   └── SKILL.md
+        ├── govuk-prototype-kit-assets/
+        │   └── SKILL.md
+        └── govuk-prototype-kit-session-data/
+            └── SKILL.md
+```
+
+Merge these files into any existing `.github` folder; do not replace unrelated files or overwrite existing customisations without reviewing them. Keep each skill's complete folder if supporting resources are added later.
+
+Linking to this library from a README or chat message does not install its customisations in another workspace. The agent file and its companion skills must be available in locations your Copilot environment supports.
+
+### Check discovery
+
+After opening the destination repository in VS Code:
+
+- Confirm **DfE UCD User Journey Builder** appears in the Copilot Chat agent picker.
+- Select the agent, type `/`, and confirm `govuk-prototype-kit-plugins`, `govuk-prototype-kit-assets` and `govuk-prototype-kit-session-data` appear in the suggestions.
+- Try an information-only request, such as `/govuk-prototype-kit-plugins Explain how you would identify installed plugins. Do not change files or dependencies.` Ask the agent to report whether it loaded the skill.
+
+These checks confirm discovery and loading, not that every workflow has been tested. For invocation and troubleshooting guidance, see [Using skills with agents](using-skills-with-agents.md).

@@ -19,6 +19,8 @@ You stay in the same agent conversation. Using a skill does not bypass the agent
 
 Workspace skills live in `.github/skills/<skill-name>/SKILL.md`. If you use an agent in a different repository, copy its required skill folders as well as the agent file, preserving their relative locations. Copy the whole skill folder, including any supporting resources.
 
+For this library's copy instructions and discovery checks, see [Use this library in your project](README.md#use-this-library-in-your-project).
+
 If a skill is missing from the slash-command suggestions, check that its folder is in the open workspace, that its `SKILL.md` has a name and description in YAML frontmatter, and that your Copilot environment supports skills. You can also explicitly ask the agent to use the named skill and report whether it could load it.
 
 ## Available skills
