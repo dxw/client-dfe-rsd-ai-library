@@ -75,6 +75,10 @@ Before installing or updating a plugin, it explains what the change adds and ask
 
 The agent uses the [GOV.UK Prototype Kit assets skill](govuk-prototype-kit-assets-skill.md) for custom CSS, Sass, JavaScript, images and downloads. It prefers existing Design System solutions, preserves inherited layout behaviour and checks affected pages and asset URLs. Images receive appropriate alternative text, and downloads use descriptive links. Do not supply sensitive information or real user data for publicly served assets.
 
+### 6. Manages answers and research scenarios
+
+The agent uses the [GOV.UK Prototype Kit session-data skill](govuk-prototype-kit-session-data-skill.md) for checkbox answers, optional-answer fallbacks, fictional defaults, scenario links, nested data and inputs excluded from automatic storage. It checks persistence when answers change and verifies Clear data behaviour, including interaction with defaults. Use fictional scenario data, not real participant details.
+
 ## Example prompts
 
 First, select **DfE UCD User Journey Builder** from the agent picker.

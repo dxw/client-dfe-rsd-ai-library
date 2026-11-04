@@ -6,7 +6,7 @@ This repository is a growing collection of reusable AI tools, documentation and 
 
 The first contribution is the DfE UCD User Journey Builder, a GitHub Copilot custom agent for creating service journey prototypes with the GOV.UK Prototype Kit.
 
-Its companion skills provide on-demand workflows for [plugin questions and agreed changes](docs/govuk-prototype-kit-plugins-skill.md) and [styles, scripts, images and downloads](docs/govuk-prototype-kit-assets-skill.md). See [Using skills with agents](docs/using-skills-with-agents.md) for setup and invocation.
+Its companion skills provide on-demand workflows for [plugin questions and agreed changes](docs/govuk-prototype-kit-plugins-skill.md), [styles, scripts, images and downloads](docs/govuk-prototype-kit-assets-skill.md), and [session data and research scenarios](docs/govuk-prototype-kit-session-data-skill.md). See [Using skills with agents](docs/using-skills-with-agents.md) for setup and invocation.
 
 ## Using the agent
 
