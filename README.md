@@ -6,6 +6,8 @@ This repository is a growing collection of reusable AI tools, documentation and 
 
 The first contribution is the DfE UCD User Journey Builder, a GitHub Copilot custom agent for creating service journey prototypes with the GOV.UK Prototype Kit.
 
+Its companion [GOV.UK Prototype Kit plugins skill](docs/govuk-prototype-kit-plugins-skill.md) provides an on-demand workflow for plugin questions and agreed changes. See [Using skills with agents](docs/using-skills-with-agents.md) for setup and invocation.
+
 ## Using the agent
 
 You need VS Code with GitHub Copilot custom agent support, Node.js LTS 24.x, and this repository open in your workspace. Open Copilot Chat, select **DfE UCD User Journey Builder** from the agent picker, and describe the service journey you want to prototype.

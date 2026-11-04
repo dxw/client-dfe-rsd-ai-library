@@ -23,6 +23,8 @@ You do not need a Prototype Kit project already set up. The agent can create one
 
 The agent will then check the repository for a prototype before it makes any changes.
 
+You can also ask about installed or available plugins without requesting a build. For these questions, the agent uses project evidence and current documentation; it does not create a prototype or install dependencies just to answer.
+
 ## What the agent does
 
 ### 1. Checks for a prototype
@@ -63,6 +65,12 @@ Once it has a prototype folder, the agent builds your journey in that folder. It
 
 It uses GOV.UK Design System components rather than custom controls. Before implementing or changing a component or pattern, it consults the official guidance and checks compatibility with the project's installed GOV.UK Frontend and Prototype Kit versions. It then renders affected pages and checks the components in the journey, reporting any unavailable guidance, unresolved compatibility issues or checks it could not perform. It does not silently upgrade dependencies to match online examples.
 
+### 4. Explains and manages plugins
+
+The agent uses the [GOV.UK Prototype Kit plugins skill](govuk-prototype-kit-plugins-skill.md) to explain installed plugins, their versions and features, and investigate available plugins or updates. It distinguishes confirmed information from unavailable listings or unverified compatibility, and links to its sources. For how skills are loaded or selected explicitly, see [Using skills with agents](using-skills-with-agents.md).
+
+Before installing or updating a plugin, it explains what the change adds and asks for your agreement. The existing exception allows it to install the common-templates plugin when needed to create pages, but not automatically update it. After a change, it checks the intended feature and, for updates, affected existing pages. Community or organisation plugins are not automatically GOV.UK Design System guidance or proof of accessibility.
+
 ## Example prompts
 
 First, select **DfE UCD User Journey Builder** from the agent picker.
@@ -80,6 +88,10 @@ First, select **DfE UCD User Journey Builder** from the agent picker.
 > In the bursary prototype, add a question asking whether the applicant lives in England. If they answer no, send them to a Content page that explains they may not be eligible, and tell them what to do next.
 
 Give the agent the facts it needs. The agent will ask you focused questions when a missing decision would change the journey.
+
+**Asking about plugins without making changes:**
+
+> Which plugins are installed in this prototype, what do they add, and are there other available plugins that could help with this journey? Explain the options without installing or updating anything.
 
 ## Review the output
 
