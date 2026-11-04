@@ -5,7 +5,7 @@ description: "Use when passing answers between GOV.UK Prototype Kit pages, forma
 
 # GOV.UK Prototype Kit session data
 
-Use the Kit's session-data facilities to build realistic, repeatable journeys with fictional data. Follow the [Pass data from page to page tutorial](https://prototype-kit.service.gov.uk/pass-data/), checking behaviour against the installed project and component versions.
+Use the Kit's session-data facilities to build realistic, repeatable journeys with fictional data. Follow the [Pass data from page to page tutorial](https://prototype-kit.service.gov.uk/pass-data/) and [Store data in session tutorial](https://prototype-kit.service.gov.uk/session/), checking behaviour against the installed project and component versions.
 
 ## 1. Inspect the data flow
 
@@ -40,6 +40,7 @@ Use the Kit's session-data facilities to build realistic, repeatable journeys wi
 ## 5. Use nested and non-persisted inputs
 
 - For grouped data, use a nested input name such as `claimant[first-name]`, read it as `data['claimant']['first-name']`, and access it in routes as `req.session.data['claimant']['first-name']`.
+- For journeys involving multiple people, use distinct groups such as `claimant[...]` and `partner[...]` so their answers do not collide. Verify that editing one person's answers leaves the other person's answers unchanged.
 - Preserve the nested input name when repopulating it. Do not copy the tutorial's inconsistent example that switches the name back to the flat `first-name` key.
 - Handle a missing parent object when reading nested data on direct visits or after a reset, following the project's conventions.
 - Inputs whose names start with `_` are excluded from the Kit's automatic storage. Use this convention only intentionally and explain that custom route handling is needed to use the submitted value.
@@ -87,4 +88,6 @@ Follow the [date-filters tutorial](https://prototype-kit.service.gov.uk/date-fil
 - For filters, check normal and missing inputs, relevant value types, special characters and chained-filter order. Confirm that user-supplied markup remains escaped and the original stored answer is unchanged.
 - For date features, check missing, invalid and future dates, singular/plural wording, month/year transitions and leap days where relevant. Check timezone boundaries when they affect the scenario and confirm recorded event dates remain stable across later visits.
 - Verify the Clear data link and explain what the installed Kit does afterwards, including whether defaults are restored. Confirm one research scenario does not retain unintended answers from the previous one.
+- Explain research-session isolation: use Clear data or a fresh private-browsing session between participants. Private windows may share a session while open, so close all private windows before starting another participant's private session; opening another tab does not create an isolated session.
+- Verify a fresh start using the chosen reset method: previous answers must be absent and only intended defaults should return. Report if browser-session isolation could not be checked.
 - Use the narrowest existing project checks and browser checks available. Report changed files, scenario entry links, checks completed and anything that could not be verified; do not claim persistence or reset behaviour without testing it.

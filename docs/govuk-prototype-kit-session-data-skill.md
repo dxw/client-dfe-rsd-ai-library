@@ -10,9 +10,10 @@ The `govuk-prototype-kit-session-data` skill helps agents manage answers and rep
 - Shows conditional content using stored answers and Nunjucks conditions, distinguishing small content variations from journeys that need separate pages.
 - Sets fictional default data for returning-user scenarios without overwriting subsequent answers.
 - Creates scenario links that set or clear specific answers, without exposing sensitive data in URLs.
-- Keeps nested input names consistent across forms, templates and routes.
+- Keeps nested input names consistent across forms, templates and routes, and checks that different people's grouped answers do not overwrite each other.
 - Explains inputs excluded from automatic storage and their need for custom route handling.
 - Checks answer persistence and Clear data behaviour, including interaction with defaults.
+- Explains how to separate research sessions using Clear data or fresh private browsing, and checks that previous answers are absent while intended defaults return. Another tab is not a separate session; private windows may share a session until all are closed.
 - Checks conditional variants, missing-answer states and changes to answers so obsolete content disappears.
 
 It does not invent service rules or real participant details. It distinguishes missing answers from valid values such as zero or false, and does not treat excluded inputs as secure storage.
