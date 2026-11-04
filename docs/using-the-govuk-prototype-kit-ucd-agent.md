@@ -79,6 +79,10 @@ The agent uses the [GOV.UK Prototype Kit assets skill](govuk-prototype-kit-asset
 
 The agent uses the [GOV.UK Prototype Kit session-data skill](govuk-prototype-kit-session-data-skill.md) for conditional content based on answers, checkbox answers, optional-answer fallbacks, fictional defaults, scenario links, nested data and inputs excluded from automatic storage. It checks content variants and persistence when answers change, and verifies Clear data behaviour, including interaction with defaults. Conditional content is selected when a page renders, not updated live. Use fictional scenario data, not real participant details.
 
+### 7. Designs error states
+
+The agent uses the [GOV.UK Prototype Kit error-states skill](govuk-prototype-kit-error-states-skill.md) to create separate error-state pages for research, with matching summary and inline messages, retained answers and a recovery path. It checks summary links, keyboard/focus behaviour and continuation. Actual validation requires agreement on its behaviour; a simulated error page does not validate submissions.
+
 ## Example prompts
 
 First, select **DfE UCD User Journey Builder** from the agent picker.

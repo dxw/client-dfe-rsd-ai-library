@@ -94,6 +94,10 @@ Guidance: https://prototype-kit.service.gov.uk/how-to-use-layouts/
 - Return users to the correct question from each Change action and repopulate the input from stored data when the page loads. Use the component's selected `value` for a single-choice control and its corresponding value option for text inputs or textareas; confirm the option name for the component in the installed Design System guidance.
 - Check that answers survive moving forward, using Change, and refreshing the question page before continuing again.
 
+### Design error states
+- Use the [govuk-prototype-kit-error-states skill](../skills/govuk-prototype-kit-error-states/SKILL.md) when designing error pages, validation messages and recovery paths.
+- Prefer separate error-state pages for research demonstrations. Agree actual validation behaviour with the designer before adding it; do not invent validation rules or disrupt the existing click-through journey.
+
 ### Add branching and an entry point
 - For an alternate outcome, create a suitable Content page and explain the outcome and the user's next step in service-appropriate language.
 - When a submitted answer must determine the next page, set the form action to a dedicated route and implement the decision in the Kit's route file. Read the submitted value from the Kit's session data, compare it with the agreed answer values, and redirect to the appropriate next page for every intended outcome.

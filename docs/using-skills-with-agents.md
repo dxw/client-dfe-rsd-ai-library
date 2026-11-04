@@ -28,5 +28,6 @@ If a skill is missing from the slash-command suggestions, check that its folder 
 - [GOV.UK Prototype Kit plugins](govuk-prototype-kit-plugins-skill.md): investigate installed and available plugins, explain their features, and manage agreed changes.
 - [GOV.UK Prototype Kit assets](govuk-prototype-kit-assets-skill.md): add and troubleshoot styles, scripts, images and downloadable files.
 - [GOV.UK Prototype Kit session data](govuk-prototype-kit-session-data-skill.md): display and restore answers, show conditional content, set up fictional scenarios and check data resets.
+- [GOV.UK Prototype Kit error states](govuk-prototype-kit-error-states-skill.md): design error messages, separate error-state pages and recovery paths.
 
 For platform details and supported environments, see [Agent Skills in VS Code](https://code.visualstudio.com/docs/agent-customization/agent-skills).
