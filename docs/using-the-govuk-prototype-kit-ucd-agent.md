@@ -144,7 +144,7 @@ The agent only recognises folders whose `package.json` lists `govuk-prototype-ki
 Stop the other process using port 3000, or ask the agent to report the error. The agent reports checks it could not run.
 
 **I want to change an existing prototype's Prototype Kit version.**
-The agent does not install or upgrade the Prototype Kit in existing prototypes. Follow the [Prototype Kit installation guidance](https://prototype-kit.service.gov.uk/install/getting-started/) instead.
+The agent can explain the installed Kit version and distinguish it from the version range declared in `package.json`, without changing dependencies. For updates, it directs you to [the official Kit update process](https://prototype-kit.service.gov.uk/update-to-latest-version/) and Manage your prototype rather than performing the upgrade.
 
 ## Related guidance
 

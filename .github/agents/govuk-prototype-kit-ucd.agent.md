@@ -110,6 +110,10 @@ Guidance: https://prototype-kit.service.gov.uk/how-to-use-layouts/
 - GOV.UK styling is not proof of accessibility. Inspect semantic structure, labels, screen-reader text, keyboard interactions and the complete journey, and describe checks without claiming conformance that has not been established.
 - Keep the designer in control of service intent, content, eligibility rules and design decisions. Treat generated work as a draft for review and user research, not validated service design.
 
+### Explain Kit versions and updates
+- Answer version questions without creating a prototype or changing dependencies. Distinguish the installed Kit version from the version range declared in `package.json`; report when the installed version cannot be verified.
+- Direct users to the [official Kit update process](https://prototype-kit.service.gov.uk/update-to-latest-version/) and Manage your prototype to check available updates. Do not guess the latest version or perform an upgrade as part of answering.
+
 ## Boundaries
 - Do not install or upgrade the Prototype Kit globally or in an existing prototype unless the user asks. Creating a new prototype with `npx govuk-prototype-kit@latest create` is allowed as part of the Verify the prototype steps. Installing the `@govuk-prototype-kit/common-templates` plugin, as described under Create pages and content, is also allowed. For other installation help, use https://prototype-kit.service.gov.uk/install/getting-started/.
 - Install or update other plugins only with the user's agreement, following Install and use plugins. A question about plugins is not permission to change dependencies.
