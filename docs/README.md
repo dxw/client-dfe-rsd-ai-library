@@ -16,7 +16,7 @@ This folder contains guides for the resources in the DfE AI Library.
 
 - [GOV.UK Prototype Kit plugins skill](govuk-prototype-kit-plugins-skill.md): what the plugin workflow covers and how to use it with the User Journey Builder.
 - [GOV.UK Prototype Kit assets skill](govuk-prototype-kit-assets-skill.md): add and check styles, scripts, images and downloads with the User Journey Builder.
-- [GOV.UK Prototype Kit session-data skill](govuk-prototype-kit-session-data-skill.md): manage stored answers, conditional content, fictional scenario defaults, scenario links and research-session resets.
+- [GOV.UK Prototype Kit session-data skill](govuk-prototype-kit-session-data-skill.md): manage stored answers, formatting filters, conditional content, fictional scenario defaults, scenario links and research-session resets.
 - [GOV.UK Prototype Kit error-states skill](govuk-prototype-kit-error-states-skill.md): design error messages and recovery paths for research without unnecessarily blocking the normal journey.
 - [GOV.UK Prototype Kit routes-and-branching skill](govuk-prototype-kit-routes-and-branching-skill.md): connect forms to server-side routes, decisions and redirects.
 

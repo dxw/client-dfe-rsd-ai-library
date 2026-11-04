@@ -1,6 +1,6 @@
 ---
 name: govuk-prototype-kit-session-data
-description: "Use when passing answers between GOV.UK Prototype Kit pages, showing conditional content based on answers using Nunjucks if statements, repopulating checkboxes, displaying optional answers, setting default scenario data or query-parameter scenario links, using nested session values or non-persisted inputs, or clearing data between research sessions."
+description: "Use when passing answers between GOV.UK Prototype Kit pages, formatting answers with built-in or custom Nunjucks filters, showing conditional content based on answers using Nunjucks if statements, repopulating checkboxes, displaying optional answers, setting default scenario data or query-parameter scenario links, using nested session values or non-persisted inputs, or clearing data between research sessions."
 ---
 
 # GOV.UK Prototype Kit session data
@@ -56,11 +56,23 @@ Follow the [conditional-content tutorial](https://prototype-kit.service.gov.uk/c
 - Place complete optional content blocks inside their conditions so hidden variants do not leave empty containers, broken heading structures or orphaned labels and links.
 - Explain that these conditions run when the page renders. They do not update a loaded page immediately and are distinct from JavaScript interactions or Design System conditional-reveal components.
 
-## 7. Verify persistence, conditional content and reset behaviour
+## 7. Format answers with filters
+
+Follow the [filters tutorial](https://prototype-kit.service.gov.uk/filters/) to change how answers appear without changing stored session values.
+
+- Check [built-in Nunjucks filters](https://mozilla.github.io/nunjucks/templating.html#builtin-filters) and existing project helpers before adding custom JavaScript. Apply presentation filters in templates, for example `{{ data['name'] | upper }}`, rather than overwriting the original answer.
+- Before registering a custom filter, inspect the existing filter file, commonly `app/filters.js`, and verify the installed Kit's registration API. Follow its module conventions and avoid duplicate names or unintentionally replacing built-in filters.
+- Define behaviour for missing answers and expected input types. Do not assume every value supports string methods such as `.toUpperCase()`, silently coerce arbitrary objects or conceal missing required answers.
+- Prefer template markup or Design System components for presentation rather than HTML-producing filters. Keep submitted answers escaped; do not concatenate raw user input into output marked as HTML.
+- If HTML output is genuinely necessary, escape interpolated values using an established escaping helper and verify the installed API's HTML-output option. The tutorial uses `renderAsHTML` in prose but `renderAsHtml` in code; do not guess the spelling or use `safe` to bypass escaping.
+- Keep filter chains readable and check their order, since each filter receives the previous filter's output.
+
+## 8. Verify persistence, formatting, conditional content and reset behaviour
 
 - Test submission, later answer displays, returning through Change links, editing and refreshing relevant question pages.
 - Include multiple checkbox selections, fewer selections, no selections, blank optional answers and valid false-like values where relevant.
 - Test defaults, scenario links and nested-data updates where used, confirming that user changes persist under the intended keys.
 - For conditional content, test every intended variant, relevant combinations of answers and unanswered states, including direct page visits. Return to change answers and confirm obsolete content disappears when the page renders again.
+- For filters, check normal and missing inputs, relevant value types, special characters and chained-filter order. Confirm that user-supplied markup remains escaped and the original stored answer is unchanged.
 - Verify the Clear data link and explain what the installed Kit does afterwards, including whether defaults are restored. Confirm one research scenario does not retain unintended answers from the previous one.
 - Use the narrowest existing project checks and browser checks available. Report changed files, scenario entry links, checks completed and anything that could not be verified; do not claim persistence or reset behaviour without testing it.
