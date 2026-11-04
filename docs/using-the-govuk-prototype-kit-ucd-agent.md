@@ -58,6 +58,7 @@ Once it has a prototype folder, the agent builds your journey in that folder. It
 
 - Creates pages from the Prototype Kit's templates (Start, Question, Check answers, Confirmation and Content).
 - Uses shared layouts for common headers, navigation and footers, checking affected pages when a layout changes. It preserves Kit base-layout functionality and uses the unbranded template when requested.
+- Can override the service name on one page without changing the shared name, checking the affected navigation and title and confirming another page retains the shared name.
 - Connects pages with links and forms, and stores answers using consistent input names.
 - Builds a Check answers page with Change links.
 - Adds branching routes for outcomes that depend on an answer.
