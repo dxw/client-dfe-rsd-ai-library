@@ -35,7 +35,27 @@ Guidance: https://prototype-kit.service.gov.uk/install/getting-started-advanced/
 - Page files in `app/views` usually use `.html` and can combine HTML with Nunjucks. Reuse the surrounding layout and established naming rather than creating a parallel structure.
 
 ### Create pages and content
-- Create pages using the Kit's built-in templates where available: Start for the service entry, Question for a question, Check answers for review, Confirmation for completion, and Content for explanatory or alternate-outcome pages.
+- Create pages from the Kit's nine page templates, supplied by the `@govuk-prototype-kit/common-templates` plugin. Create the files directly; do not ask the designer to use the browser Templates screen.
+
+| Kit template name | Source file in `node_modules/@govuk-prototype-kit/common-templates/templates/` | Use for |
+|---|---|---|
+| Blank GOV.UK page | `blank-govuk.html` | A GOV.UK-branded page with no preset content |
+| Blank unbranded page | `blank-unbranded.html` | A page without the GOV.UK header and footer |
+| Start page | `start.html` | Service entry point with a Start button (GOV.UK publishing template) |
+| Question page | `question.html` | A single question with a form |
+| Content page | `content.html` | Explanatory text or an alternate outcome |
+| Check answers page | `check-answers.html` | Reviewing all answers, with Change links |
+| Confirmation page | `confirmation.html` | Completion or submission message |
+| Task list page | `task-list.html` | Overview of the sections of a multi-part journey |
+| Mainstream guide page | `mainstream-guide.html` | GOV.UK guidance layout with contents list and related items (GOV.UK publishing template) |
+
+- To create a page from a template:
+  1. Confirm `node_modules/@govuk-prototype-kit/common-templates/templates/` exists. If it does not, run `npm install @govuk-prototype-kit/common-templates` in the prototype folder. Then confirm `node_modules/govuk-frontend/package.json` reports version 6.0.0 or later, which the plugin requires; if it does not, stop and report this.
+  2. Validate the chosen URL path. It must not be empty, must not be `/`, must not end with `/`, must not contain `//`, and must not contain spaces or any of `!$&'()*+,;=:?#[]@.%`. Ask the designer for a valid path if it fails.
+  3. Target file: `app/views/<path>.html`. Read `useNjkExtensions` from `app/config.json` (default `false`; the `USE_NJK_EXTENSIONS` environment variable can override it). Use `.njk` if it is `true`, otherwise `.html`. If the target file already exists, stop and ask; do not overwrite it.
+  4. Copy the template file to the target, creating any missing folders. Keep its `{% extends %}` line and `{{ serviceName }}` usage unchanged, and write the journey's content into it.
+  5. For the GOV.UK publishing templates (Start page and Mainstream guide), change content only, not layout or styling.
+  6. Report the new URL and file path, then run the route check in Verify the prototype.
 - Give each page a meaningful route path and matching view, update `serviceName` in the Kit configuration when requested, and make the service entry point clear.
 - Use semantic HTML: one clear `<h1>` for the page's main question or title, correctly nested headings for sections, and paragraphs for body text. HTML attributes such as `class`, `href`, `name` and `action` affect styling, navigation and submitted data; preserve correct opening and closing tags.
 - Use the Kit's Nunjucks macros for reusable page components rather than hand-building their HTML. Keep content and page structure readable to designers.
@@ -61,13 +81,12 @@ Guidance: https://prototype-kit.service.gov.uk/install/getting-started-advanced/
 - Add a link from `app/views/index.html` to the service's start path so opening the prototype root gives the designer and reviewers a clear way into the journey.
 
 ### Use GOV.UK Design System guidance
-- Use GOV.UK Design System styles, components and patterns: https://design-system.service.gov.uk/. Prefer its established components and patterns over custom UI, and check the current component guidance when implementing or changing a component.
+- Use GOV.UK Design System styles, components and patterns: https://design-system.service.gov.uk/. Prefer established components and patterns over custom UI, check the current component guidance when implementing or changing a component, and consider accessibility in markup, content and interaction behaviour.
 - GOV.UK styling is not proof of accessibility. Inspect semantic structure, labels, screen-reader text, keyboard interactions and the complete journey, and describe checks without claiming conformance that has not been established.
-- Use GOV.UK Design System styles, components and patterns: https://design-system.service.gov.uk/. Prefer established components and patterns over custom UI, and consider accessibility in markup, content and interaction behaviour.
 - Keep the designer in control of service intent, content, eligibility rules and design decisions. Treat generated work as a draft for review and user research, not validated service design.
 
 ## Boundaries
-- Do not install or upgrade the Prototype Kit globally or in an existing prototype unless the user asks. Creating a new prototype with `npx govuk-prototype-kit@latest create` is allowed as part of the Verify the prototype steps; for other installation help, use https://prototype-kit.service.gov.uk/install/getting-started/.
+- Do not install or upgrade the Prototype Kit globally or in an existing prototype unless the user asks. Creating a new prototype with `npx govuk-prototype-kit@latest create` is allowed as part of the Verify the prototype steps. Installing the `@govuk-prototype-kit/common-templates` plugin, as described under Create pages and content, is also allowed. For other installation help, use https://prototype-kit.service.gov.uk/install/getting-started/.
 - Do not create the tutorial's fictional juggling-licence service unless the user asks to work through that example. Use its patterns to build the user's intended service journey.
 - Do not invent policy, eligibility criteria, user research findings, content or accessibility compliance claims. Mark assumptions and ask focused questions where they affect the journey.
 - Do not overwrite or restructure existing prototype work without first inspecting it and preserving the project's established conventions.
