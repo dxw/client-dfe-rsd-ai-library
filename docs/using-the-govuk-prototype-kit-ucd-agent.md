@@ -50,7 +50,7 @@ npx govuk-prototype-kit@latest create
 
 It does not create a prototype at the repository root unless you ask it to.
 
-To check the new prototype works, the agent runs `npm run dev`, confirms `http://localhost:3000` responds, and then stops the server.
+To check the new prototype works, the agent runs `npm run dev` from its folder and uses the actual startup URL. It checks that the responding server belongs to that prototype, then stops only its own verification server. If a port is occupied, it uses an available port without stopping an existing server. It reports the prototype folder and verified URL, noting that its verification server has stopped.
 
 ### 3. Builds the journey
 
@@ -131,7 +131,15 @@ From the prototype folder, run:
 npm run dev
 ```
 
-Then open [http://localhost:3000](http://localhost:3000) in your browser.
+Open the URL shown in the terminal. The default is [http://localhost:3000](http://localhost:3000), but another port may be used.
+
+To run another prototype at the same time, start it from its own folder on a different available port. For example, on macOS or Linux:
+
+```shell
+PORT=3001 npm run dev
+```
+
+Check the startup output for the actual URL. Port overrides are temporary by default. If you want a persistent port setting, ask the agent to inspect your project's configuration format before changing it. See [Run multiple prototypes](https://prototype-kit.service.gov.uk/run-multiple-prototypes/).
 
 ## Troubleshooting
 
@@ -145,7 +153,7 @@ Install Node.js LTS 24.x, then restart VS Code and start a new chat. Confirm wit
 The agent only recognises folders whose `package.json` lists `govuk-prototype-kit` and that contain `app/views/`. If your prototype was created another way, tell the agent the folder path. Check that it contains those items.
 
 **`npm run dev` fails, or port 3000 is already in use.**
-Stop the other process using port 3000, or ask the agent to report the error. The agent reports checks it could not run.
+Use another available port rather than stopping an unrelated process or another prototype. Check the terminal output for the actual startup URL. If startup still fails, ask the agent to investigate and report the error; a response from an existing server does not prove your intended prototype started.
 
 **I want to change an existing prototype's Prototype Kit version.**
 The agent can explain the installed Kit version and distinguish it from the version range declared in `package.json`, without changing dependencies. For updates, it directs you to [the official Kit update process](https://prototype-kit.service.gov.uk/update-to-latest-version/) and Manage your prototype rather than performing the upgrade.

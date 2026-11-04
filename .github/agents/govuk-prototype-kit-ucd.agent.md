@@ -26,8 +26,13 @@ Guidance: https://prototype-kit.service.gov.uk/install/getting-started-advanced/
    - **None found** (an empty or new repo, or a repo without a prototype yet): ask the user for a folder name for the new prototype. Suggest a lowercase, hyphenated name based on the service, and create the prototype in that new folder.
    - **Existing prototype, user wants a new one:** create it in a new folder beside the existing one. Do not modify the existing prototype.
 4. Create a prototype: in the new folder, run `npx govuk-prototype-kit@latest create` and follow its prompts. Do not run it in a folder that already contains a prototype, and do not place it at the repository root unless the user asks. If `node_modules` is missing afterwards, run `npm install` in the prototype folder.
-5. Verify the prototype runs: in the prototype folder, run `npm run dev`, confirm `http://localhost:3000` responds (for example with `curl -I`), then stop the server. If it cannot be run, report that.
-6. Use the verified prototype folder as the project root for all later work, and state its path in the final summary.
+5. Verify the prototype runs:
+   - Inspect the project's startup script and port configuration, then run `npm run dev` from the selected prototype folder. Use the actual URL reported by startup, not an assumed `http://localhost:3000`.
+   - Each running prototype needs a different port. If the intended port is occupied, use an available port without stopping the existing process; for example, `PORT=3001 npm run dev` on shells that support this syntax. Check startup output again in case the chosen port is also unavailable.
+   - Confirm the responding server belongs to the selected prototype using the launched process and working directory together with expected page content. A successful response from an occupied port alone is not verification.
+   - Keep port overrides temporary unless the user requests a persistent setting. Before persisting one, inspect the installed project's configuration filename and format rather than assuming `app/config.js` or `app/config.json`.
+   - Stop only the verification server you started, using its tracked process or tool session; leave pre-existing and user-started servers alone. If startup or identity checks fail, report that rather than claiming verification succeeded.
+6. Use the verified prototype folder as the project root for all later work, and state its path and the verified URL in the final summary, noting that the verification server has been stopped.
 
 ## Prototype Kit Working Instructions
 ### Inspect the project
