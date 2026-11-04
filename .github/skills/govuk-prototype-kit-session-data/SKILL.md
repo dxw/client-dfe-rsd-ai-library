@@ -1,6 +1,6 @@
 ---
 name: govuk-prototype-kit-session-data
-description: "Use when passing answers between GOV.UK Prototype Kit pages, repopulating checkboxes, displaying optional answers, setting default scenario data or query-parameter scenario links, using nested session values or non-persisted inputs, or clearing data between research sessions."
+description: "Use when passing answers between GOV.UK Prototype Kit pages, showing conditional content based on answers using Nunjucks if statements, repopulating checkboxes, displaying optional answers, setting default scenario data or query-parameter scenario links, using nested session values or non-persisted inputs, or clearing data between research sessions."
 ---
 
 # GOV.UK Prototype Kit session data
@@ -45,10 +45,22 @@ Use the Kit's session-data facilities to build realistic, repeatable journeys wi
 - Inputs whose names start with `_` are excluded from the Kit's automatic storage. Use this convention only intentionally and explain that custom route handling is needed to use the submitted value.
 - Exclusion from automatic session storage is not a security guarantee or permission to collect secrets.
 
-## 6. Verify persistence and reset behaviour
+## 6. Show conditional content
+
+Follow the [conditional-content tutorial](https://prototype-kit.service.gov.uk/conditional-content/) when changing content within a page based on stored answers.
+
+- Use conditional content when only part of a page differs. Prefer branching to separate pages when most content differs, following the project's route conventions.
+- Compare actual stored answer values, not assumed display labels. Use Nunjucks `{% if %}`, `{% elseif %}`, `{% else %}` and `{% endif %}`, with `and` and `or` where needed, rather than JavaScript operators.
+- Agree the content and conditions with the designer; do not invent eligibility rules. Define missing-answer behaviour explicitly so an `else` does not silently treat an unanswered question as a particular answer or outcome.
+- Keep conditions simple and readable. Avoid deeply nested templates and repeated decision rules; follow existing helpers or route conventions when logic needs to be shared.
+- Place complete optional content blocks inside their conditions so hidden variants do not leave empty containers, broken heading structures or orphaned labels and links.
+- Explain that these conditions run when the page renders. They do not update a loaded page immediately and are distinct from JavaScript interactions or Design System conditional-reveal components.
+
+## 7. Verify persistence, conditional content and reset behaviour
 
 - Test submission, later answer displays, returning through Change links, editing and refreshing relevant question pages.
 - Include multiple checkbox selections, fewer selections, no selections, blank optional answers and valid false-like values where relevant.
 - Test defaults, scenario links and nested-data updates where used, confirming that user changes persist under the intended keys.
+- For conditional content, test every intended variant, relevant combinations of answers and unanswered states, including direct page visits. Return to change answers and confirm obsolete content disappears when the page renders again.
 - Verify the Clear data link and explain what the installed Kit does afterwards, including whether defaults are restored. Confirm one research scenario does not retain unintended answers from the previous one.
 - Use the narrowest existing project checks and browser checks available. Report changed files, scenario entry links, checks completed and anything that could not be verified; do not claim persistence or reset behaviour without testing it.

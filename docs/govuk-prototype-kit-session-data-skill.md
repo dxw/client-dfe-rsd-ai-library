@@ -5,11 +5,13 @@ The `govuk-prototype-kit-session-data` skill helps agents manage answers and rep
 ## What it does
 
 - Displays and repopulates checkbox selections and provides agreed fallback text for unanswered optional questions.
+- Shows conditional content using stored answers and Nunjucks conditions, distinguishing small content variations from journeys that need separate pages.
 - Sets fictional default data for returning-user scenarios without overwriting subsequent answers.
 - Creates scenario links that set or clear specific answers, without exposing sensitive data in URLs.
 - Keeps nested input names consistent across forms, templates and routes.
 - Explains inputs excluded from automatic storage and their need for custom route handling.
 - Checks answer persistence and Clear data behaviour, including interaction with defaults.
+- Checks conditional variants, missing-answer states and changes to answers so obsolete content disappears.
 
 It does not invent service rules or real participant details. It distinguishes missing answers from valid values such as zero or false, and does not treat excluded inputs as secure storage.
 
@@ -22,6 +24,10 @@ For example:
 > Show selected support needs as a list on Check answers and restore the checkboxes when the user returns to edit them. Check that deselecting every option clears the old selection.
 
 > Add agreed fictional defaults for a returning applicant, and check that edited answers persist and Clear data resets the scenario as expected.
+
+> Show the agreed returning-applicant guidance only when the stored answer is "returning". Define what happens when the question is unanswered and check the content after changing the answer.
+
+Conditional template content is selected when a page renders; it does not change immediately within an already loaded page. Live interactions and Design System conditional reveals are different mechanisms.
 
 You can also select the skill explicitly:
 

@@ -77,7 +77,7 @@ The agent uses the [GOV.UK Prototype Kit assets skill](govuk-prototype-kit-asset
 
 ### 6. Manages answers and research scenarios
 
-The agent uses the [GOV.UK Prototype Kit session-data skill](govuk-prototype-kit-session-data-skill.md) for checkbox answers, optional-answer fallbacks, fictional defaults, scenario links, nested data and inputs excluded from automatic storage. It checks persistence when answers change and verifies Clear data behaviour, including interaction with defaults. Use fictional scenario data, not real participant details.
+The agent uses the [GOV.UK Prototype Kit session-data skill](govuk-prototype-kit-session-data-skill.md) for conditional content based on answers, checkbox answers, optional-answer fallbacks, fictional defaults, scenario links, nested data and inputs excluded from automatic storage. It checks content variants and persistence when answers change, and verifies Clear data behaviour, including interaction with defaults. Conditional content is selected when a page renders, not updated live. Use fictional scenario data, not real participant details.
 
 ## Example prompts
 
