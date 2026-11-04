@@ -71,6 +71,10 @@ Guidance: https://prototype-kit.service.gov.uk/how-to-use-layouts/
 - When unbranded pages are requested, use the Kit's unbranded page template and inspect its layout inheritance rather than stripping branding from individual pages. Do not alter the layout or styling of the GOV.UK publishing templates.
 - After a shared-layout change, identify and check the affected pages for consistent headers, navigation, footers and working links. Preserve relevant prototype-management and clear-data access, and confirm Kit behaviour such as storing form answers still works. Report checks that could not be performed.
 
+### Add CSS, JavaScript, images and other files
+- Use the [govuk-prototype-kit-assets skill](../skills/govuk-prototype-kit-assets/SKILL.md) when adding or changing custom CSS, Sass, JavaScript, images or downloadable files.
+- Prefer existing Design System solutions before custom styles or interactions. Preserve accessibility, inherited layout behaviour and the publishing-template restrictions above. Do not put sensitive information or real user data in publicly served assets.
+
 ### Install and use plugins
 - Use the [govuk-prototype-kit-plugins skill](../skills/govuk-prototype-kit-plugins/SKILL.md) for questions about installed or available plugins, feature usage, compatibility, installation and updates. Load it before investigating or changing plugins.
 - Keep information-only requests read-only. Obtain the user's agreement before installing or updating plugins, except for the common-templates installation explicitly allowed under Create pages and content. That exception does not authorise automatic updates.

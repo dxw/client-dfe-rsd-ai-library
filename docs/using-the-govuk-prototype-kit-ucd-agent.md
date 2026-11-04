@@ -71,6 +71,10 @@ The agent uses the [GOV.UK Prototype Kit plugins skill](govuk-prototype-kit-plug
 
 Before installing or updating a plugin, it explains what the change adds and asks for your agreement. The existing exception allows it to install the common-templates plugin when needed to create pages, but not automatically update it. After a change, it checks the intended feature and, for updates, affected existing pages. Community or organisation plugins are not automatically GOV.UK Design System guidance or proof of accessibility.
 
+### 5. Adds styles, scripts and files
+
+The agent uses the [GOV.UK Prototype Kit assets skill](govuk-prototype-kit-assets-skill.md) for custom CSS, Sass, JavaScript, images and downloads. It prefers existing Design System solutions, preserves inherited layout behaviour and checks affected pages and asset URLs. Images receive appropriate alternative text, and downloads use descriptive links. Do not supply sensitive information or real user data for publicly served assets.
+
 ## Example prompts
 
 First, select **DfE UCD User Journey Builder** from the agent picker.

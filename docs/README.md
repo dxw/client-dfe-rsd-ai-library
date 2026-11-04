@@ -15,6 +15,7 @@ This folder contains guides for the resources in the DfE AI Library.
 ### Agent skills
 
 - [GOV.UK Prototype Kit plugins skill](govuk-prototype-kit-plugins-skill.md): what the plugin workflow covers and how to use it with the User Journey Builder.
+- [GOV.UK Prototype Kit assets skill](govuk-prototype-kit-assets-skill.md): add and check styles, scripts, images and downloads with the User Journey Builder.
 
 ## Related files
 
