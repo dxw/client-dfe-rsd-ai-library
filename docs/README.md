@@ -35,6 +35,12 @@ Copy these resources from this library into the same relative locations in your 
 - [The error-states skill folder](../.github/skills/govuk-prototype-kit-error-states/).
 - [The routes-and-branching skill folder](../.github/skills/govuk-prototype-kit-routes-and-branching/).
 
+This is automated via a script. Open a terminal and `cd TO-THE-ROOT-OF-THIS-REPO` then run the following command. It will prompt for the destination target, then copy in the files and open VS Code.
+
+```bash
+bin/mkdir-proto.sh
+```
+
 The resulting structure should be:
 
 ```text
